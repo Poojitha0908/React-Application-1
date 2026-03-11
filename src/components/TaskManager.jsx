@@ -1,25 +1,45 @@
 import AddTask from "./AddTask";
-import TasksCount from "./TasksCount";
 import TasksList from "./TasksList";
+import TasksCount from "./TasksCount";
 import { useState } from "react";
 
 function TaskManager() {
-  //state
-  let [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState([]);
 
-  //add new task
   const addNewTask = (taskObj) => {
-    setTasks([...tasks, taskObj]);
+    const newTask = {
+      ...taskObj,
+      id: Date.now(),
+      completed: false,
+    };
+    setTasks([...tasks, newTask]);
+  };
+
+  const toggleTask = (id) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
+  };
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter((task) => task.id !== id));
   };
 
   return (
     <div>
-      <h1 className="text-7xl text-blue-300 mb-10">Task Manager</h1>
-      <div className="flex justify-around">
-        <AddTask addNewTask={addNewTask} />
-        <TasksList tasks={tasks} />
-        <TasksCount tasks={tasks} />
-      </div>
+      <h1 className="text-5xl text-blue-600 mb-10">Task Manager</h1>
+
+      <AddTask addNewTask={addNewTask} />
+
+      <TasksCount tasks={tasks} />
+
+      <TasksList
+        tasks={tasks}
+        toggleTask={toggleTask}
+        deleteTask={deleteTask}
+      />
     </div>
   );
 }

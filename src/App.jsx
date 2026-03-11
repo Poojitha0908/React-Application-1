@@ -1,14 +1,10 @@
 import "./App.css";
-import SideEffects from "./components/SideEffects";
-import TaskManager from './components/TaskManager'
-
+import TaskManager from "./components/TaskManager";
 
 function App() {
-  //return a react element(mandatory)
-
   return (
-    <div className="text-center bg-gray-100 p-10">
-     <SideEffects />
+    <div className="text-center bg-gray-100 min-h-screen p-10">
+      <TaskManager />
     </div>
   );
 }
